@@ -272,10 +272,16 @@ var REF_RUGBY={
   'MEDIOSCRUM':[['Masa Ósea (kg)','8,8 - 9,2'],['Masa Muscular (kg)','44,0 - 45,9'],['IMO','4,7 - 4,9'],['Z-Adiposidad','-2,3 a -2,49']],
   'APERTURA':[['Masa Ósea (kg)','8,7 - 9,1'],['Masa Muscular (kg)','45,5 - 47,4'],['IMO','5,0 - 5,2'],['Z-Adiposidad','-2,2 a -2,39']],
   'WING (I)':[['Masa Ósea (kg)','9,1 - 9,5'],['Masa Muscular (kg)','43,0 - 44,9'],['IMO','4,5 - 4,7'],['Z-Adiposidad','-2,2 a -2,39']],
-  'WING (D)':[['Masa Ósea (kg)','9,1 - 9,5'],['Masa Muscular (kg)','42,0 - 43,9'],['IMO','4,4 - 4,6'],['Z-Adiposidad','-2,2 a -2,39']],
+  'WING (D)':[['Masa Ósea (kg)','9,1 - 9,5'],['Masa Muscular (kg)','43,0 - 44,9'],['IMO','4,5 - 4,7'],['Z-Adiposidad','-2,2 a -2,39']],
   '1ER CENTRO':[['Masa Ósea (kg)','10,0 - 10,4'],['Masa Muscular (kg)','51,0 - 52,9'],['IMO','4,8 - 5,0'],['Z-Adiposidad','-2,2 a -2,39']],
   '2DO CENTRO':[['Masa Ósea (kg)','10,0 - 10,4'],['Masa Muscular (kg)','49,0 - 50,9'],['IMO','4,7 - 4,9'],['Z-Adiposidad','-2,2 a -2,39']],
-  'FULL BACK':[['Masa Ósea (kg)','9,5 - 9,9'],['Masa Muscular (kg)','50,0 - 51,9'],['IMO','4,8 - 5,0'],['Z-Adiposidad','-2,2 a -2,39']]
+  'FULL BACK':[['Masa Ósea (kg)','9,5 - 9,9'],['Masa Muscular (kg)','50,0 - 51,9'],['IMO','4,8 - 5,0'],['Z-Adiposidad','-2,2 a -2,39']],
+  'ALA I':[['Masa Ósea (kg)','10,5 - 11,9'],['Masa Muscular (kg)','56,0 - 61,9'],['IMO','5,0 - 5,2'],['Z-Adiposidad','-2 a -2,19']],
+  'ALA D':[['Masa Ósea (kg)','10,5 - 11,9'],['Masa Muscular (kg)','56,0 - 61,9'],['IMO','5,0 - 5,2'],['Z-Adiposidad','-2 a -2,19']],
+  'OCTAVO':[['Masa Ósea (kg)','11,5 - 12,4'],['Masa Muscular (kg)','60,0 - 61,9'],['IMO','4,8 - 5,2'],['Z-Adiposidad','-2 a -2,19']],
+  // Sin lado / sin número: rango que cubre ambos
+  'WING':[['Masa Ósea (kg)','9,1 - 9,5'],['Masa Muscular (kg)','43,0 - 44,9'],['IMO','4,5 - 4,7'],['Z-Adiposidad','-2,2 a -2,39']],
+  'CENTRO':[['Masa Ósea (kg)','10,0 - 10,4'],['Masa Muscular (kg)','49,0 - 52,9'],['IMO','4,7 - 5,0'],['Z-Adiposidad','-2,2 a -2,39']]
 };
 var REF_HOCKEY={
   'ARQUERA':[['Masa Adiposa (kg)','20,0 - 22,0'],['Masa Muscular (kg)','33,0 - 35,0'],['S6P (mm)','65'],['IMO','4,11']],
@@ -285,13 +291,18 @@ var REF_HOCKEY={
 };
 var REF_SINONIMOS={
   'DEFENSORA CENTRAL':'DEFENSORA','DEFENSORA (HALF)':'DEFENSORA','VOLANTE CENTRAL':'VOLANTE',
-  'MEDIOCAMPISTA':'VOLANTE','MEDIOCAMPO':'VOLANTE','LIBERO':'DEFENSORA','HALF':'VOLANTE','DEFENSA':'DEFENSORA'
+  'MEDIOCAMPISTA':'VOLANTE','MEDIOCAMPO':'VOLANTE','LIBERO':'DEFENSORA','HALF':'VOLANTE','DEFENSA':'DEFENSORA',
+  // Rugby
+  'MEDIO':'MEDIOSCRUM','ALA':'ALA I','TERCERA LÍNEA':'ALA I','TERCERA LINEA':'ALA I','TERCERA L':'ALA I',
+  '1ER/2DO CENTRO':'CENTRO','WING I':'WING (I)','WING D':'WING (D)'
 };
 function refCardHtml(deporte,posicion){
   if(!posicion)return '';
   var tabla=deporte==='Hockey'?REF_HOCKEY:REF_RUGBY;
-  var clean=posicion.replace(/\(.*?\)/g,'').trim().toUpperCase();
-  var candidatos=[clean].concat(clean.split(/[\/,\-]| Y /).map(function(t){return t.trim();}));
+  var raw=posicion.trim().toUpperCase().replace(/\s+/g,' ');
+  var clean=posicion.replace(/\(.*?\)/g,'').trim().toUpperCase().replace(/\s+/g,' ');
+  // Primero el puesto tal cual (ej. "WING (I)"), después sin paréntesis
+  var candidatos=[raw,clean].concat(clean.split(/[\/,\-]| Y /).map(function(t){return t.trim();}));
   var filas=null;
   for(var i=0;i<candidatos.length;i++){
     var k=candidatos[i];
